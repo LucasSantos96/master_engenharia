@@ -1,9 +1,9 @@
 export const site = {
   name: "Master Engenharia Condominial",
   shortName: "Master Engenharia",
-  phoneDisplay: "(11) 99999-9999",
+  phoneDisplay: "(22) 98107-3895",
   // WhatsApp number in international format (no symbols)
-  whatsapp: "5511999999999",
+  whatsapp: "5522981073895",
   email: "contato@masterengenharia.com.br",
   address: "Av. Paulista, 1000 — São Paulo, SP",
 }
