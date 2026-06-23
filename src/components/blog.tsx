@@ -1,29 +1,7 @@
+import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, CalendarDays } from "lucide-react"
-
-const articles = [
-  {
-    image: "/images/blog-1.png",
-    category: "Inspeção Predial",
-    date: "12 Mar 2025",
-    title: "Quando o seu condomínio precisa de uma inspeção predial?",
-    excerpt: "Entenda os prazos, a obrigatoriedade da NBR 16747 e como a inspeção protege moradores e o patrimônio.",
-  },
-  {
-    image: "/images/blog-2.png",
-    category: "Manutenção",
-    date: "28 Fev 2025",
-    title: "Manutenção preventiva: como reduzir custos no longo prazo",
-    excerpt: "Um plano de manutenção bem estruturado evita gastos emergenciais e valoriza o imóvel. Veja por onde começar.",
-  },
-  {
-    image: "/images/blog-3.png",
-    category: "Gestão",
-    date: "10 Fev 2025",
-    title: "O papel do síndico na segurança técnica da edificação",
-    excerpt: "Responsabilidades legais e como a assessoria de engenharia apoia o síndico nas decisões certas.",
-  },
-]
+import { articles } from "@/lib/articles"
 
 export function Blog() {
   return (
@@ -42,8 +20,9 @@ export function Blog() {
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {articles.map((a) => (
-            <article
-              key={a.title}
+            <Link
+              key={a.slug}
+              href={`/artigos/${a.slug}`}
               className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
@@ -75,7 +54,7 @@ export function Blog() {
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>
